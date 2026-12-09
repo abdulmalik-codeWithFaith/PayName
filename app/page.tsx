@@ -184,6 +184,7 @@ function Navbar() {
               <a key={id} href={`#${id}`} className="transition hover:text-mint">{label}</a>
             ))}
           </div>
+          <a href="/signin" className="hidden text-sm text-emerald-50/90 transition hover:text-mint md:block">Sign in</a>
           <a href="/signup" className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink transition hover:bg-gold md:block">
             Claim your name
           </a>
@@ -195,8 +196,8 @@ function Navbar() {
           {open && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden md:hidden">
               <div className="flex flex-col gap-4 pt-5 pb-2 text-emerald-50/90">
-                {[...NAV, ["Claim your name", "claim"] as const].map(([label, id]) => (
-                  <a key={id} href={id === "claim" ? "/signup" : `#${id}`} onClick={() => setOpen(false)}>{label}</a>
+                {[...NAV, ["Sign in", "signin"] as const, ["Claim your name", "claim"] as const].map(([label, id]) => (
+                  <a key={id} href={id === "claim" ? "/signup" : id === "signin" ? "/signin" : `#${id}`} onClick={() => setOpen(false)}>{label}</a>
                 ))}
               </div>
             </motion.div>

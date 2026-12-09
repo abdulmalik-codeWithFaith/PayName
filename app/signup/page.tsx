@@ -91,6 +91,7 @@ export default function SignUpPage() {
           <Link href="/" className="inline-flex items-center gap-2 self-start text-sm text-emerald-50/70 hover:text-mint">
             <ArrowLeft size={16} /> Back to home
           </Link>
+          <p className="mt-3 text-sm text-emerald-50/60">Already have an account? <Link href="/signin" className="font-semibold text-mint hover:text-gold">Sign in</Link></p>
 
           <div className="m-auto w-full max-w-md py-10">
             <p className="flex items-center gap-2 font-display text-xl font-bold text-white">

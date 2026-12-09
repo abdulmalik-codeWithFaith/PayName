@@ -144,7 +144,7 @@ function ConnectWallets() {
               <Check className="mx-auto text-mint" size={36} />
               <p className="mt-2 break-all font-mono text-xl text-white">USDT-{name}</p>
               <p className="mt-2 text-emerald-50/70">Ready to receive on {verified.map((n) => n.name).join(" and ")} (preview only).</p>
-              <Link href="/" className={`${primaryBtn} mt-5`}>Return home <ArrowRight size={18} /></Link>
+              <Link href={`/dashboard?name=${name}`} className={`${primaryBtn} mt-5`}>Open dashboard <ArrowRight size={18} /></Link>
             </motion.div>
           ) : (
             <>
