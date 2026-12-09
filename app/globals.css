@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #05060f;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-lime: #bef264;
+  --color-pink: #f472b6;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-ink);
+  color: #e8eaf6;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--color-violet); color: #fff; }
+
+section[id] { scroll-margin-top: 90px; }
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-cyan), var(--color-violet), var(--color-pink), var(--color-lime), var(--color-cyan));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+.glass {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%);
+  animation: grid-move 12s linear infinite;
+}
+
+/* Rotating light around a card edge */
+.glow-border { position: relative; isolation: isolate; overflow: hidden; padding: 1.5px; }
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--color-cyan), var(--color-violet), var(--color-pink), transparent 95%);
+  animation: spin 6s linear infinite;
+}
+
+.marquee { animation: marquee 28s linear infinite; width: max-content; }
+
+.aurora { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.35; pointer-events: none; animation: drift 14s ease-in-out infinite; }
+
+@keyframes shimmer { to { background-position: 300% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes grid-move { to { background-position: 56px 56px; } }
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -60px) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
+}
