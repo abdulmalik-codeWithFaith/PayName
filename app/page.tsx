@@ -121,15 +121,17 @@ function Visual({ id, alt, className = "h-80 md:h-[26rem]" }: { id: string; alt:
   return (
     <Float distance={16}>
       <div ref={ref} className="glow-border rounded-3xl">
-        <div className={`relative overflow-hidden rounded-[22px] bg-ink bg-gradient-to-br from-violet/40 to-ink ${className}`}>
+        <div className={`relative overflow-hidden rounded-[22px] bg-ink bg-gradient-to-br from-primary/40 to-ink ${className}`}>
           <motion.img
             src={img(id)}
             alt={alt}
             loading="lazy"
             style={{ y, scale: 1.2 }}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover grayscale"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-violet/20" />
+          <div className="absolute inset-0 bg-primary mix-blend-color opacity-70"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-primary/20" />
         </div>
       </div>
     </Float>
@@ -142,20 +144,20 @@ function Heading({ tag, title, accent, text, center = false }: { tag: string; ti
       <motion.span
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 3, repeat: Infinity }}
-        className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-cyan"
+        className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-mint"
       >
         <Sparkles size={13} /> {tag}
       </motion.span>
       <h2 className="mt-5 font-display text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl">
         {title} <span className="text-gradient">{accent}</span>
       </h2>
-      <p className="mt-4 text-lg leading-relaxed text-slate-300">{text}</p>
+      <p className="mt-4 text-lg leading-relaxed text-emerald-50/75">{text}</p>
     </Reveal>
   );
 }
 
 const primaryBtn =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan via-violet to-pink px-7 py-3.5 font-semibold text-white shadow-lg shadow-violet/40";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-mint via-primary to-gold px-7 py-3.5 font-semibold text-ink shadow-lg shadow-primary/40";
 
 const section = "relative mx-auto max-w-6xl px-5 py-24 md:py-32";
 
@@ -171,18 +173,18 @@ function Navbar() {
             <motion.span
               animate={{ rotate: [0, 12, -12, 0], y: [0, -3, 0] }}
               transition={{ duration: 4, repeat: Infinity }}
-              className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan to-violet"
+              className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-mint to-primary text-ink"
             >
               <AtSign size={20} />
             </motion.span>
             {BRAND}
           </a>
-          <div className="hidden items-center gap-7 text-sm text-slate-300 md:flex">
+          <div className="hidden items-center gap-7 text-sm text-emerald-50/75 md:flex">
             {NAV.map(([label, id]) => (
-              <a key={id} href={`#${id}`} className="transition hover:text-cyan">{label}</a>
+              <a key={id} href={`#${id}`} className="transition hover:text-mint">{label}</a>
             ))}
           </div>
-          <a href="#claim" className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink transition hover:bg-lime md:block">
+          <a href="/signup" className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink transition hover:bg-gold md:block">
             Claim your name
           </a>
           <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
@@ -192,9 +194,9 @@ function Navbar() {
         <AnimatePresence>
           {open && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden md:hidden">
-              <div className="flex flex-col gap-4 pt-5 pb-2 text-slate-200">
+              <div className="flex flex-col gap-4 pt-5 pb-2 text-emerald-50/90">
                 {[...NAV, ["Claim your name", "claim"] as const].map(([label, id]) => (
-                  <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
+                  <a key={id} href={id === "claim" ? "/signup" : `#${id}`} onClick={() => setOpen(false)}>{label}</a>
                 ))}
               </div>
             </motion.div>
@@ -221,13 +223,13 @@ function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-20 md:pt-44">
       <div className="grid-bg absolute inset-0" />
-      <div className="aurora -left-32 top-20 h-96 w-96 bg-violet" />
-      <div className="aurora -right-24 top-52 h-80 w-80 bg-cyan" style={{ animationDelay: "-7s" }} />
+      <div className="aurora -left-32 top-20 h-96 w-96 bg-primary" />
+      <div className="aurora -right-24 top-52 h-80 w-80 bg-mint" style={{ animationDelay: "-7s" }} />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-2">
         <div>
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm">
-            <motion.span animate={{ scale: [1, 1.6, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="h-2 w-2 rounded-full bg-lime" />
+            <motion.span animate={{ scale: [1, 1.6, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="h-2 w-2 rounded-full bg-gold" />
             Coming first to TON and BNB Chain
           </motion.div>
 
@@ -243,12 +245,12 @@ function Hero() {
           </h1>
 
           <Reveal delay={0.35}>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-300">
-              Share <b className="font-mono text-cyan">USDT-abdulmalik</b> instead of a long wallet address.
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-emerald-50/75">
+              Share <b className="font-mono text-mint">USDT-abdulmalik</b> instead of a long wallet address.
               One identity, your own wallets, and a clearer way to send and receive crypto.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <motion.a href="#claim" whileHover={{ scale: 1.06, y: -4 }} whileTap={{ scale: 0.96 }} className={primaryBtn}>
+              <motion.a href="/signup" whileHover={{ scale: 1.06, y: -4 }} whileTap={{ scale: 0.96 }} className={primaryBtn}>
                 Claim your name <ArrowRight size={18} />
               </motion.a>
               <motion.a href="#how" whileHover={{ y: -4 }} className="glass inline-flex items-center justify-center rounded-full px-7 py-3.5 font-semibold">
@@ -263,21 +265,21 @@ function Hero() {
 
           <Float delay={0.8} distance={18} className="absolute inset-x-4 bottom-6 sm:inset-x-10">
             <div className="glass rounded-2xl bg-ink/75 p-5">
-              <p className="text-xs uppercase tracking-widest text-slate-400">Example payment</p>
+              <p className="text-xs uppercase tracking-widest text-emerald-50/60">Example payment</p>
               <p className="mt-1 font-mono text-xl text-white">{demo.asset}-abdulmalik</p>
               <AnimatePresence mode="wait">
                 <motion.div key={demo.network} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="mt-3 flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-sm">
-                  <span className="font-semibold text-cyan">{demo.network}</span>
-                  <span className="font-mono text-slate-300">{demo.address}</span>
+                  <span className="font-semibold text-mint">{demo.network}</span>
+                  <span className="font-mono text-emerald-50/75">{demo.address}</span>
                 </motion.div>
               </AnimatePresence>
-              <p className="mt-3 flex items-center gap-2 text-sm text-lime"><BadgeCheck size={16} /> Verified wallet</p>
+              <p className="mt-3 flex items-center gap-2 text-sm text-gold"><BadgeCheck size={16} /> Verified wallet</p>
             </div>
           </Float>
 
           {[
             { label: "USDT", pos: "-left-2 top-8", color: "from-emerald-400 to-teal-600" },
-            { label: "TON", pos: "-right-2 top-24", color: "from-sky-400 to-blue-600" },
+            { label: "TON", pos: "-right-2 top-24", color: "from-teal-300 to-emerald-600" },
             { label: "BNB", pos: "left-6 top-40", color: "from-amber-300 to-orange-500" },
           ].map((c, n) => (
             <Float key={c.label} delay={n * 0.9} distance={28} className={`absolute ${c.pos}`}>
@@ -298,8 +300,8 @@ function Ticker() {
     <div className="overflow-hidden border-y border-white/10 bg-white/[0.03] py-5" aria-hidden>
       <div className="marquee flex">
         {[...items, ...items, ...items, ...items].map((t, i) => (
-          <span key={i} className="flex items-center gap-8 pr-8 font-display text-xl font-semibold whitespace-nowrap text-slate-300">
-            {t} <Sparkles size={18} className="text-violet" />
+          <span key={i} className="flex items-center gap-8 pr-8 font-display text-xl font-semibold whitespace-nowrap text-emerald-50/75">
+            {t} <Sparkles size={18} className="text-primary" />
           </span>
         ))}
       </div>
@@ -317,8 +319,8 @@ function Problem() {
             {PROBLEMS.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.12}>
                 <motion.div whileHover={{ x: 10 }} className="glass rounded-2xl p-5">
-                  <h3 className="font-display text-lg font-semibold text-pink">{p.title}</h3>
-                  <p className="mt-1 text-slate-300">{p.text}</p>
+                  <h3 className="font-display text-lg font-semibold text-gold">{p.title}</h3>
+                  <p className="mt-1 text-emerald-50/75">{p.text}</p>
                 </motion.div>
               </Reveal>
             ))}
@@ -333,7 +335,7 @@ function Problem() {
 function HowItWorks() {
   return (
     <section id="how" className={section}>
-      <div className="aurora -left-40 top-40 h-80 w-80 bg-cyan" />
+      <div className="aurora -left-40 top-40 h-80 w-80 bg-mint" />
       <Heading center tag="How it works" title="From username to payment in" accent="five steps." text="Set it up once, then share a name people can remember." />
       <div className="mt-14 grid gap-12 lg:grid-cols-2">
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -345,11 +347,11 @@ function HowItWorks() {
               <Reveal delay={0.05}>
                 <Float delay={i * 0.4} distance={7}>
                   <div className="glass flex gap-5 rounded-2xl p-6">
-                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet to-cyan"><Icon size={22} /></div>
+                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-mint text-ink"><Icon size={22} /></div>
                     <div>
-                      <p className="font-mono text-xs text-cyan">STEP 0{i + 1}</p>
+                      <p className="font-mono text-xs text-mint">STEP 0{i + 1}</p>
                       <h3 className="font-display text-xl font-semibold text-white">{title}</h3>
-                      <p className="mt-1 text-slate-300">{text}</p>
+                      <p className="mt-1 text-emerald-50/75">{text}</p>
                     </div>
                   </div>
                 </Float>
@@ -373,12 +375,12 @@ function Features() {
         {FEATURES.map(({ icon: Icon, title, text }, i) => (
           <Reveal key={title} delay={(i % 4) * 0.1}>
             <Float delay={(i % 4) * 0.6} distance={10} className="h-full">
-              <motion.div whileHover={{ scale: 1.05, rotate: -1 }} className="glass h-full rounded-2xl p-6 transition-colors hover:border-cyan/60">
-                <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 2.5, delay: i * 0.2, repeat: Infinity }} className="grid h-12 w-12 place-items-center rounded-xl bg-violet/20 text-cyan">
+              <motion.div whileHover={{ scale: 1.05, rotate: -1 }} className="glass h-full rounded-2xl p-6 transition-colors hover:border-mint/60">
+                <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 2.5, delay: i * 0.2, repeat: Infinity }} className="grid h-12 w-12 place-items-center rounded-xl bg-primary/20 text-mint">
                   <Icon />
                 </motion.div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-emerald-50/75">{text}</p>
               </motion.div>
             </Float>
           </Reveal>
@@ -391,7 +393,7 @@ function Features() {
 function Networks() {
   return (
     <section id="networks" className={section}>
-      <div className="aurora right-0 top-20 h-96 w-96 bg-violet" />
+      <div className="aurora right-0 top-20 h-96 w-96 bg-primary" />
       <div className="grid items-center gap-14 lg:grid-cols-2">
         <Reveal><Visual id={IMAGES.networks} alt="Network of cubes joined by thin lines" className="h-[28rem]" /></Reveal>
         <div>
@@ -402,7 +404,7 @@ function Networks() {
                 <div className="glow-border rounded-2xl">
                   <div className="rounded-[15px] bg-ink p-5">
                     <p className="font-display text-xl font-bold text-white">{n}</p>
-                    <p className="mt-1 text-sm text-lime">First release</p>
+                    <p className="mt-1 text-sm text-gold">First release</p>
                   </div>
                 </div>
               </Float>
@@ -411,7 +413,7 @@ function Networks() {
           <div className="mt-5 flex flex-wrap gap-3">
             {["TRON", "Ethereum", "Bitcoin", "Solana"].map((n, i) => (
               <Float key={n} delay={i * 0.5} distance={8}>
-                <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"><Globe size={14} className="text-cyan" /> {n} · planned</span>
+                <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"><Globe size={14} className="text-mint" /> {n} · planned</span>
               </Float>
             ))}
           </div>
@@ -432,7 +434,7 @@ function Security() {
               <li key={text}>
                 <Reveal delay={i * 0.05}>
                   <motion.div whileHover={{ x: 8 }} className="glass flex items-center gap-4 rounded-xl px-5 py-4">
-                    <Icon size={20} className="shrink-0 text-lime" />
+                    <Icon size={20} className="shrink-0 text-gold" />
                     <span>{text}</span>
                   </motion.div>
                 </Reveal>
@@ -443,7 +445,7 @@ function Security() {
         <div className="relative">
           <Visual id={IMAGES.security} alt="Circuit board lit in blue" className="h-[32rem]" />
           <Float distance={24} className="absolute inset-0 m-auto h-28 w-28">
-            <div className="glass grid h-28 w-28 place-items-center rounded-3xl text-cyan shadow-2xl shadow-cyan/40"><ShieldCheck size={56} /></div>
+            <div className="glass grid h-28 w-28 place-items-center rounded-3xl text-mint shadow-2xl shadow-mint/40"><ShieldCheck size={56} /></div>
           </Float>
         </div>
       </div>
@@ -463,9 +465,9 @@ function Business() {
           <Reveal key={title} delay={i * 0.15}>
             <Float delay={i * 0.8} distance={14} className="h-full">
               <div className="glass h-full rounded-3xl p-8">
-                <Icon size={34} className="text-pink" />
+                <Icon size={34} className="text-gold" />
                 <h3 className="mt-6 font-display text-2xl font-semibold text-white">{title}</h3>
-                <p className="mt-3 text-slate-300">{text}</p>
+                <p className="mt-3 text-emerald-50/75">{text}</p>
               </div>
             </Float>
           </Reveal>
@@ -483,7 +485,7 @@ function Vision() {
         <div>
           <Heading tag="Our vision" title="One name that works" accent="everywhere." text="We want wallets, exchanges and payment apps to be able to plug into one identity standard, so typing USDT-abdulmalik in a supported app finds the right address." />
           <Reveal delay={0.2}>
-            <p className="mt-6 border-l-2 border-cyan pl-5 font-display text-2xl text-white">
+            <p className="mt-6 border-l-2 border-mint pl-5 font-display text-2xl text-white">
               Remember who you are paying, not their wallet address.
             </p>
           </Reveal>
@@ -500,7 +502,7 @@ function Faq() {
       <div className="grid gap-14 lg:grid-cols-2">
         <div>
           <Heading tag="FAQ" title="Questions," accent="answered." text="The basics, in plain language." />
-          <Reveal className="mt-8"><Visual id={IMAGES.faq} alt="Colorful 3D blockchain shapes on purple" className="h-72" /></Reveal>
+          <Reveal className="mt-8"><Visual id={IMAGES.faq} alt="Colorful 3D blockchain shapes" className="h-72" /></Reveal>
         </div>
         <div className="space-y-4">
           {FAQS.map(([q, a], i) => (
@@ -508,12 +510,12 @@ function Faq() {
               <div className="glass rounded-2xl">
                 <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 p-6 text-left font-display text-lg font-semibold text-white">
                   {q}
-                  <motion.span animate={{ rotate: open === i ? 180 : 0 }}><ChevronDown className="text-cyan" /></motion.span>
+                  <motion.span animate={{ rotate: open === i ? 180 : 0 }}><ChevronDown className="text-mint" /></motion.span>
                 </button>
                 <AnimatePresence initial={false}>
                   {open === i && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                      <p className="px-6 pb-6 leading-relaxed text-slate-300">{a}</p>
+                      <p className="px-6 pb-6 leading-relaxed text-emerald-50/75">{a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -545,19 +547,19 @@ function Claim() {
       <Reveal>
         <div className="glow-border rounded-[2rem]">
           <div className="relative overflow-hidden rounded-[calc(2rem-1.5px)] bg-ink px-6 py-20 text-center">
-            <motion.img src={img(IMAGES.cta, 1600)} alt="" animate={{ scale: [1.05, 1.2, 1.05], y: [0, -20, 0] }} transition={{ duration: 14, repeat: Infinity }} className="absolute inset-0 h-full w-full object-cover opacity-30" />
+            <motion.img src={img(IMAGES.cta, 1600)} alt="" animate={{ scale: [1.05, 1.2, 1.05], y: [0, -20, 0] }} transition={{ duration: 14, repeat: Infinity }} className="absolute inset-0 h-full w-full object-cover opacity-30 grayscale" />
             <div className="absolute inset-0 bg-gradient-to-b from-ink/40 to-ink" />
             <div className="relative mx-auto max-w-xl">
               <h2 className="font-display text-4xl font-bold text-white md:text-6xl">Pick your <span className="text-gradient">name.</span></h2>
-              <p className="mt-4 text-lg text-slate-300">See how your payment identity would look.</p>
+              <p className="mt-4 text-lg text-emerald-50/75">See how your payment identity would look.</p>
               <form onSubmit={submit} className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <label className="glass flex flex-1 items-center rounded-full px-5 py-3.5 font-mono focus-within:border-cyan">
-                  <span className="text-cyan">USDT-</span>
+                <label className="glass flex flex-1 items-center rounded-full px-5 py-3.5 font-mono focus-within:border-mint">
+                  <span className="text-mint">USDT-</span>
                   <input value={name} onChange={(e) => { setName(e.target.value.toLowerCase().trim()); setMessage(""); }} placeholder="yourname" aria-label="Username" className="w-full min-w-0 bg-transparent text-white outline-none" />
                 </label>
                 <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={primaryBtn}>Preview</motion.button>
               </form>
-              <p role="status" className="mt-4 min-h-6 text-sm text-lime">{message}</p>
+              <p role="status" className="mt-4 min-h-6 text-sm text-gold">{message}</p>
             </div>
           </div>
         </div>
@@ -572,7 +574,7 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <motion.div style={{ scaleX: progress }} className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-gradient-to-r from-cyan via-violet to-pink" />
+      <motion.div style={{ scaleX: progress }} className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-gradient-to-r from-mint via-primary to-gold" />
       <Navbar />
       <main className="overflow-x-clip">
         <Hero />
@@ -588,7 +590,7 @@ export default function Home() {
         <Claim />
       </main>
       <Reveal>
-        <footer className="border-t border-white/10 px-5 py-10 text-center text-sm text-slate-400">
+        <footer className="border-t border-white/10 px-5 py-10 text-center text-sm text-emerald-50/60">
           <p className="font-display text-lg font-bold text-white">{BRAND}</p>
           <p className="mt-2">One identity for your crypto payments. Always check the recipient and network before sending.</p>
           <p className="mt-2">© 2026 {BRAND}</p>

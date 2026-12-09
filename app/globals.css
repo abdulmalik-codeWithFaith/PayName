@@ -1,11 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #05060f;
-  --color-violet: #8b5cf6;
-  --color-cyan: #22d3ee;
-  --color-lime: #bef264;
-  --color-pink: #f472b6;
+  --color-ink: #030b08;
+  --color-primary: #10b981;
+  --color-mint: #6ee7b7;
+  --color-gold: #f5c451;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -15,18 +14,18 @@ html { scroll-behavior: smooth; }
 
 body {
   background: var(--color-ink);
-  color: #e8eaf6;
+  color: #e7f3ee;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-::selection { background: var(--color-violet); color: #fff; }
+::selection { background: var(--color-primary); color: var(--color-ink); }
 
 section[id] { scroll-margin-top: 90px; }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-cyan), var(--color-violet), var(--color-pink), var(--color-lime), var(--color-cyan));
+  background: linear-gradient(100deg, var(--color-mint), var(--color-primary), var(--color-gold), var(--color-mint));
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -57,7 +56,7 @@ section[id] { scroll-margin-top: 90px; }
   position: absolute;
   inset: -100%;
   z-index: -1;
-  background: conic-gradient(from 0deg, transparent 0 55%, var(--color-cyan), var(--color-violet), var(--color-pink), transparent 95%);
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--color-mint), var(--color-primary), var(--color-gold), transparent 95%);
   animation: spin 6s linear infinite;
 }
 

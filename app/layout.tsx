@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Share a simple username instead of a long wallet address. Non-custodial crypto payment identities, starting with USDT on TON and BNB Chain.",
 };
 
-export const viewport: Viewport = { themeColor: "#05060f" };
+export const viewport: Viewport = { themeColor: "#030b08" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
