@@ -2,9 +2,12 @@
 
 import { MotionConfig, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, AtSign, Eye, EyeOff, Info, Loader2, ShieldCheck } from "lucide-react";
+import { onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword } from "firebase/auth";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { friendlyError, getMyUsername } from "../_lib/account";
+import { auth, isConfigured } from "../_lib/firebase";
 
 const BRAND = "PayName";
 const IMAGE = "https://images.unsplash.com/photo-1639322537231-2f206e06af84?auto=format&fit=crop&w=1200&q=75";
@@ -22,28 +25,52 @@ export default function SignInPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const emailOk = /^\S+@\S+\.\S+$/.test(email.trim());
 
-  const emailOk = /^\S+@\S+\.\S+$/.test(email);
+  // Signed in people go straight to their dashboard, or back to finish choosing a name.
+  async function route() {
+    const username = await getMyUsername();
+    router.push(username ? "/dashboard" : "/signup");
+  }
 
-  function submit(e: FormEvent) {
+  useEffect(() => {
+    if (!isConfigured) return;
+    const stop = onAuthStateChanged(auth(), (user) => {
+      stop();
+      if (user) route().catch(() => { /* stay on this page */ });
+    });
+    return stop;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function submit(e: FormEvent) {
     e.preventDefault();
     setNotice("");
     if (!emailOk) return setError("Enter a valid email address.");
     if (!password) return setError("Enter your password.");
     setError("");
     setLoading(true);
-    // TODO: replace with Firebase Auth signInWithEmailAndPassword.
-    timer.current = setTimeout(() => router.push("/dashboard"), 1000);
+    try {
+      await signInWithEmailAndPassword(auth(), email.trim(), password);
+      await route();
+    } catch (err) {
+      setError(friendlyError(err));
+      setLoading(false);
+    }
   }
 
-  function forgot() {
+  async function forgot() {
     if (!emailOk) return setError("Enter your email first, then choose forgot password.");
     setError("");
-    // TODO: replace with Firebase Auth sendPasswordResetEmail.
-    setNotice("Demo only: no email was sent.");
+    try {
+      await sendPasswordResetEmail(auth(), email.trim());
+    } catch (err) {
+      // Do not reveal whether an account exists. Only real problems are shown.
+      const code = (err as { code?: string }).code;
+      if (code !== "auth/user-not-found" && code !== "auth/invalid-email") return setError(friendlyError(err));
+    }
+    setNotice("If an account exists for that email, we sent a reset link.");
   }
 
   return (
@@ -74,11 +101,16 @@ export default function SignInPage() {
               {BRAND}
             </p>
 
+            {!isConfigured && (
+              <p className="glass mt-6 flex gap-3 rounded-2xl p-4 text-sm text-gold">
+                <Info size={18} className="shrink-0" /> Firebase is not set up yet. Add your keys to <code className="font-mono">.env.local</code> (see SETUP.md), then restart the dev server.
+              </p>
+            )}
+
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} className="glow-border mt-8 rounded-3xl">
               <form onSubmit={submit} noValidate className="rounded-[22.5px] bg-ink p-6 sm:p-8">
                 <h1 className="font-display text-3xl font-bold text-white">Welcome <span className="text-gradient">back</span></h1>
                 <p className="mt-2 text-emerald-50/70">Sign in to see your identity and payments.</p>
-                <p className="mt-4 flex gap-2 text-sm text-gold"><Info size={18} className="shrink-0" /> Demo only: any email and password will open the sample dashboard. Do not use a real password.</p>
 
                 <div className="mt-6 space-y-3">
                   <label className={field}>

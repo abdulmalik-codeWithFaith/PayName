@@ -5,9 +5,12 @@ import {
   ArrowDownLeft, AtSign, BadgeCheck, Bell, Check, Clock, Copy, Download, Info, LayoutDashboard, Link2, LogOut, Receipt, Wallet,
 } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { signOut } from "firebase/auth";
 import { QRCodeSVG } from "qrcode.react";
 import ReceivePanel from "../_components/ReceivePanel";
+import { useAccount } from "../_lib/useAccount";
+import { auth } from "../_lib/firebase";
 import { ReactNode, Suspense, useEffect, useState } from "react";
 
 const BRAND = "PayName";
@@ -46,9 +49,11 @@ function Card({ children, className = "", delay = 0, id }: { children: ReactNode
   );
 }
 
-function Dashboard() {
-  const param = useSearchParams().get("name") ?? "";
-  const name = /^[a-z0-9_]{3,20}$/.test(param) ? param : "abdulmalik";
+function DashboardView({ name }: { name: string }) {
+  // Signing out changes the auth state, and the guard in Dashboard() then sends the person to /signin.
+  async function leave() {
+    try { await signOut(auth()); } catch { /* ignore */ }
+  }
 
   const [origin, setOrigin] = useState("");
   const [copied, setCopied] = useState("");
@@ -94,9 +99,9 @@ function Dashboard() {
             <Icon size={18} /> {label}
           </motion.a>
         ))}
-        <Link href="/" className="mt-auto hidden items-center gap-3 px-3 py-2 text-sm text-emerald-50/60 hover:text-gold lg:flex">
-          <LogOut size={18} /> Exit demo
-        </Link>
+        <button onClick={leave} className="mt-auto hidden items-center gap-3 px-3 py-2 text-sm text-emerald-50/60 hover:text-gold lg:flex">
+          <LogOut size={18} /> Sign out
+        </button>
       </nav>
 
       <main id="overview" className="relative mx-auto max-w-5xl space-y-6 px-5 py-6">
@@ -104,6 +109,7 @@ function Dashboard() {
           <div className="min-w-0">
             <p className="text-sm text-emerald-50/60">Welcome back</p>
             <h1 className="truncate font-display text-2xl font-bold text-white sm:text-3xl">@{name}</h1>
+            <button onClick={leave} className="mt-1 text-xs text-emerald-50/60 hover:text-gold lg:hidden">Sign out</button>
           </div>
           <div className="relative">
             <motion.button onClick={() => setShowAlerts(!showAlerts)} aria-label="Notifications" aria-expanded={showAlerts} animate={{ rotate: [0, 14, -14, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 3 }} className="glass grid h-11 w-11 place-items-center rounded-full">
@@ -221,6 +227,24 @@ function Dashboard() {
       </main>
     </div>
   );
+}
+
+function Dashboard() {
+  const router = useRouter();
+  const account = useAccount();
+
+  useEffect(() => {
+    if (account.status === "out") router.replace("/signin");
+    if (account.status === "ready" && !account.username) router.replace("/signup");
+  }, [account, router]);
+
+  if (account.status === "error") {
+    return <main className="grid min-h-screen place-items-center px-5 text-center text-gold">We could not load your account. Refresh the page and try again.</main>;
+  }
+  if (account.status !== "ready" || !account.username) {
+    return <main className="grid min-h-screen place-items-center text-emerald-50/60">Loading…</main>;
+  }
+  return <DashboardView name={account.username} />;
 }
 
 export default function DashboardPage() {
